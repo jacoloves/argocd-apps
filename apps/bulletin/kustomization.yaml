@@ -12,7 +12,7 @@ resources:
 images:
   - name: bulletin-backend
     newName: ghcr.io/jacoloves/bulletin-backend
-    newTag: "sha-b3e52fd"
+    newTag: "sha-4d1d9dd"
   - name: bulletin-frontend
     newName: ghcr.io/jacoloves/bulletin-frontend
-    newTag: "sha-b3e52fd"
+    newTag: "sha-4d1d9dd"
