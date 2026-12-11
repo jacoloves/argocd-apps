@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: muse
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: muse
+  namespace: muse
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: muse-view
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: view }
+subjects:
+  - { kind: ServiceAccount, name: muse, namespace: muse }
+---
+# view に含まれないノードの参照を追加する
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: muse-nodes
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: muse-nodes
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: muse-nodes }
+subjects:
+  - { kind: ServiceAccount, name: muse, namespace: muse }
