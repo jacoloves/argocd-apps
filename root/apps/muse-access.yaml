@@ -10,8 +10,8 @@ spec:
   project: default
   source:
     repoURL: https://github.com/jacoloves/argocd-apps.git
-    targetRevision: main
-    path: muse-access
+    targetRevision: master
+    path: apps/muse-access
   destination:
     server: https://kubernetes.default.svc
     namespace: muse
