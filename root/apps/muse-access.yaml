@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: muse-access
+  namespace: argocd
+  # 削除時に権限も一緒に消すため
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/jacoloves/argocd-apps.git
+    targetRevision: master
+    path: apps/muse-access
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: muse
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
